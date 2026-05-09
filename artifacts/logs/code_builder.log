@@ -1,0 +1,17 @@
+2026-05-09 19:03:25,960 | INFO | JS builder attempt 1 started
+2026-05-09 19:04:35,196 | ERROR | JS builder attempt 1 failed: JS output missing an animation loop.
+2026-05-09 19:04:35,196 | INFO | JS builder attempt 2 started
+2026-05-09 19:05:22,141 | ERROR | JS builder attempt 2 failed: JS output missing an animation loop.
+2026-05-09 19:05:22,141 | INFO | JS builder attempt 3 started
+2026-05-09 19:06:50,301 | ERROR | JS builder attempt 3 failed: JS output missing an animation loop.
+2026-05-09 19:06:50,301 | ERROR | JS builder failed after 3 attempts. Using fallback.
+2026-05-09 19:06:50,302 | INFO | Python builder attempt 1 started
+2026-05-09 19:07:34,960 | INFO | Python builder attempt 1 succeeded
+2026-05-09 19:14:27,810 | INFO | JS builder attempt 1 started
+2026-05-09 19:15:10,264 | ERROR | JS builder attempt 1 failed: JS output missing an animation loop.
+2026-05-09 19:15:10,264 | INFO | JS builder attempt 2 started
+2026-05-09 19:15:46,216 | ERROR | JS builder attempt 2 failed: JS output missing an animation loop.
+2026-05-09 19:15:46,216 | INFO | JS builder attempt 3 started
+2026-05-09 19:16:36,470 | INFO | JS builder attempt 3 succeeded
+2026-05-09 19:16:36,471 | INFO | Python builder attempt 1 started
+2026-05-09 19:17:20,309 | INFO | Python builder attempt 1 succeeded

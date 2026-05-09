@@ -1,0 +1,491 @@
+# AI Game Generator — Project Architecture
+
+## Overview
+
+This project is a multi-agent AI game generation pipeline that:
+
+* Accepts a game brief from the user
+* Plans the game structure using LLMs
+* Designs gameplay and entities
+* Generates placeholder assets
+* Generates JavaScript and Python game code
+* Validates generated outputs
+* Repairs failed outputs automatically
+* Stores logs, builds, and validation reports
+
+---
+
+# High Level Pipeline
+
+```text
+User Input
+    ↓
+Planner Agent
+    ↓
+Designer Agent
+    ↓
+Asset Generator
+    ↓
+Code Builder
+    ↓
+Validator
+    ↓
+Repair Agent (if needed)
+    ↓
+Final Game Output
+```
+
+---
+
+# Folder Structure
+
+```text
+project/
+│
+├── artifacts/
+│   ├── assets/
+│   │   ├── player.png
+│   │   ├── enemy.png
+│   │   ├── background.png
+│   │   └── ui_panel.png
+│   │
+│   ├── games/
+│   │   ├── js/
+│   │   │   └── index.html
+│   │   │
+│   │   └── python/
+│   │       └── game.py
+│   │
+│   └── logs/
+│       ├── plan.json
+│       ├── design.json
+│       ├── builds.json
+│       ├── validation.json
+│       ├── final_result.json
+│       ├── llm_calls.json
+│       └── code_builder.log
+│
+├── schema/
+│   └── game_build_result.schema.json
+│
+├── src/
+│   ├── agents/
+│   │   ├── planner.py
+│   │   ├── designer.py
+│   │   ├── code_builder.py
+│   │   ├── validator.py
+│   │   └── repair.py
+│   │
+│   ├── llm.py
+│   └── orchestrator.py
+│
+├── .env
+└── run.py
+```
+
+---
+
+# Core Components
+
+## 1. run.py
+
+### Responsibility
+
+Main entry point for the application.
+
+### Tasks
+
+* Accept user game brief
+* Start orchestration pipeline
+* Print final results
+
+### Flow
+
+```python
+brief = input("Enter game brief: ")
+result = orchestrator.run(brief)
+```
+
+---
+
+## 2. orchestrator.py
+
+### Responsibility
+
+Central controller of the entire pipeline.
+
+### Handles
+
+* Planning
+* Designing
+* Asset generation
+* Code generation
+* Validation
+* Repair loops
+* Final reporting
+
+### Main Pipeline
+
+```text
+Planner
+  → Designer
+      → Asset Builder
+          → Code Builder
+              → Validator
+                  → Repair Agent
+```
+
+### Key Methods
+
+| Method                    | Purpose                    |
+| ------------------------- | -------------------------- |
+| run()                     | Executes full pipeline     |
+| _generate_assets()        | Creates placeholder assets |
+| validate_against_schema() | Validates final JSON       |
+| _repair_target()          | Repairs broken outputs     |
+
+---
+
+## 3. llm.py
+
+### Responsibility
+
+Handles all LLM communication.
+
+### Supported Providers
+
+* OpenRouter
+* Gemini
+* Groq
+
+### Responsibilities
+
+* Prompt handling
+* API communication
+* Retry handling
+* Logging
+* JSON extraction
+
+### Important Functions
+
+| Function              | Purpose                  |
+| --------------------- | ------------------------ |
+| generate()            | Main generation function |
+| call_openrouter()     | Calls OpenRouter API     |
+| extract_json()        | Extracts valid JSON      |
+| clean_text_response() | Removes markdown fences  |
+
+---
+
+# Agents
+
+---
+
+## 4. planner.py
+
+### Responsibility
+
+Creates high-level game planning.
+
+### Output Example
+
+```json
+{
+  "title": "Zombie Survival",
+  "genre": "Action",
+  "targets": ["javascript", "python"]
+}
+```
+
+### Tasks
+
+* Understand user prompt
+* Decide game structure
+* Define targets
+* Define gameplay direction
+
+---
+
+## 5. designer.py
+
+### Responsibility
+
+Creates detailed game specification.
+
+### Produces
+
+* Entities
+* Controls
+* UI systems
+* Game rules
+* Asset requirements
+
+### Example
+
+```json
+{
+  "entities": ["player", "enemy"],
+  "controls": ["WASD"],
+  "ui": ["score"]
+}
+```
+
+---
+
+## 6. code_builder.py
+
+### Responsibility
+
+Generates playable game code.
+
+### Targets
+
+* HTML5 Canvas JavaScript
+* Python Pygame
+
+### Features
+
+* Retry system
+* Validation
+* Smoke testing
+* Fallback game generation
+
+### Key Methods
+
+| Method                   | Purpose               |
+| ------------------------ | --------------------- |
+| build_js()               | Generates HTML5 game  |
+| build_python()           | Generates Pygame game |
+| _generate_with_retry()   | Retry pipeline        |
+| _save_code()             | Saves generated code  |
+| _run_python_smoke_test() | Runtime validation    |
+
+---
+
+## 7. validator.py
+
+### Responsibility
+
+Checks generated outputs.
+
+### Validations
+
+* Syntax validation
+* Runtime validation
+* Asset validation
+* Smoke tests
+
+### Output Example
+
+```json
+{
+  "syntax_ok": true,
+  "runtime_ok": true
+}
+```
+
+---
+
+## 8. repair.py
+
+### Responsibility
+
+Repairs failed builds automatically.
+
+### Triggered When
+
+* Syntax errors
+* Runtime failures
+* Missing outputs
+* Validation failures
+
+### Repair Flow
+
+```text
+Validation Failed
+    ↓
+Repair Agent
+    ↓
+Regenerate Broken Target
+    ↓
+Revalidate
+```
+
+---
+
+# Asset System
+
+## Generated Assets
+
+| Asset          | Purpose            |
+| -------------- | ------------------ |
+| player.png     | Main player sprite |
+| enemy.png      | Enemy sprite       |
+| background.png | Background tile    |
+| ui_panel.png   | UI display         |
+
+### Technology
+
+Uses Pillow (PIL) for procedural image generation.
+
+---
+
+# Logging System
+
+## Stored Logs
+
+| File              | Purpose               |
+| ----------------- | --------------------- |
+| plan.json         | Planner output        |
+| design.json       | Design specification  |
+| builds.json       | Build paths           |
+| validation.json   | Validation results    |
+| final_result.json | Final pipeline result |
+| llm_calls.json    | All LLM requests      |
+| code_builder.log  | Code builder logs     |
+
+---
+
+# Validation Pipeline
+
+```text
+Generated Code
+    ↓
+Syntax Validation
+    ↓
+Runtime Validation
+    ↓
+Smoke Testing
+    ↓
+Success / Repair
+```
+
+---
+
+# Repair Loop
+
+The project includes bounded repair attempts.
+
+```python
+max_repairs = 2
+```
+
+If validation fails:
+
+1. Repair agent receives failure report
+2. Broken target regenerated
+3. Validation runs again
+4. Pipeline continues until success or max repairs reached
+
+---
+
+# Current Capabilities
+
+## Supported
+
+* Multi-agent orchestration
+* Python + JavaScript generation
+* AI-generated gameplay
+* Asset generation
+* Validation pipeline
+* Automatic repair system
+* Logging system
+* Smoke testing
+* Schema validation
+
+---
+
+# Future Improvements
+
+## Recommended Features
+
+### AI Improvements
+
+* Multi-model routing
+* Context memory
+* Prompt optimization
+* Gameplay evaluation AI
+
+### Game Improvements
+
+* Physics engine
+* Multiplayer support
+* Tile maps
+* Inventory systems
+* Procedural worlds
+
+### Validation Improvements
+
+* Screenshot comparison
+* Playability scoring
+* Automated gameplay testing
+* FPS benchmarking
+
+### Infrastructure
+
+* Web dashboard
+* Docker support
+* REST API
+* Cloud deployment
+* Queue system
+
+---
+
+# Technology Stack
+
+| Technology   | Usage              |
+| ------------ | ------------------ |
+| Python       | Core backend       |
+| Pygame       | Python game engine |
+| HTML5 Canvas | Browser games      |
+| OpenRouter   | LLM provider       |
+| Pillow       | Asset generation   |
+| JSON Schema  | Validation         |
+| Logging      | Debugging          |
+
+---
+
+# Execution Flow Example
+
+```text
+Input:
+"Build a zombie survival game"
+
+↓
+Planner creates game plan
+↓
+Designer creates entities and gameplay
+↓
+Assets generated
+↓
+JS + Python games generated
+↓
+Validation executed
+↓
+Repair if needed
+↓
+Games saved in artifacts/games/
+```
+
+---
+
+# Final Output
+
+Generated files:
+
+```text
+artifacts/games/js/index.html
+artifacts/games/python/game.py
+```
+
+Generated assets:
+
+```text
+artifacts/assets/
+```
+
+Logs:
+
+```text
+artifacts/logs/
+```

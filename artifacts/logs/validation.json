@@ -1,0 +1,55 @@
+{
+  "stage": "validator",
+  "request_id": "e5f54a56-7b6d-447d-b0eb-4f59392fb575",
+  "started_at": "2026-05-09T13:47:25.730021+00:00",
+  "duration_ms": 5420,
+  "output": {
+    "javascript": {
+      "target": "js",
+      "exists": true,
+      "syntax_ok": true,
+      "runtime_ok": true,
+      "error": null
+    },
+    "python": {
+      "target": "python",
+      "exists": true,
+      "syntax_ok": true,
+      "runtime_ok": true,
+      "smoke_test_ok": true,
+      "error": null
+    },
+    "assets": {
+      "target": "assets",
+      "exists": true,
+      "checks": [
+        {
+          "name": "player",
+          "filename": "player.png",
+          "exists": true,
+          "path": "C:\\Users\\91741\\Desktop\\LangChain\\project\\artifacts\\assets\\player.png"
+        },
+        {
+          "name": "enemy",
+          "filename": "enemy.png",
+          "exists": true,
+          "path": "C:\\Users\\91741\\Desktop\\LangChain\\project\\artifacts\\assets\\enemy.png"
+        },
+        {
+          "name": "background",
+          "filename": "background.png",
+          "exists": true,
+          "path": "C:\\Users\\91741\\Desktop\\LangChain\\project\\artifacts\\assets\\background.png"
+        },
+        {
+          "name": "ui_panel",
+          "filename": "ui_panel.png",
+          "exists": true,
+          "path": "C:\\Users\\91741\\Desktop\\LangChain\\project\\artifacts\\assets\\ui_panel.png"
+        }
+      ],
+      "runtime_ok": true,
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "stage": "designer",
+  "request_id": "e5f54a56-7b6d-447d-b0eb-4f59392fb575",
+  "started_at": "2026-05-09T13:44:27.733897+00:00",
+  "duration_ms": 17555,
+  "input": {
+    "genre": "arcade",
+    "mechanic": "grid-based movement",
+    "core_loop": [
+      "Player controls snake to eat food",
+      "Food spawns randomly on grid",
+      "Snake grows longer with each food eaten",
+      "Game speed increases over time",
+      "Avoid collisions with walls or snake's own body"
+    ],
+    "controls": {
+      "keyboard": [
+        "Arrow keys for direction"
+      ],
+      "mouse": []
+    },
+    "entities": [
+      "player.png (snake head)",
+      "enemy.png (snake body segments)",
+      "background.png (grid)",
+      "ui_panel.png (score display)"
+    ],
+    "win_condition": "None (endless game)",
+    "lose_condition": "Collision with wall or self",
+    "asset_requirements": [
+      "player.png",
+      "enemy.png",
+      "background.png",
+      "ui_panel.png"
+    ],
+    "technical_targets": {
+      "js": "Canvas-based rendering",
+      "python": "Pygame implementation"
+    },
+    "notes": [
+      "Simple score system based on food eaten",
+      "Game over screen shows final score",
+      "Speed increases every 5 foods eaten"
+    ],
+    "request_id": "e5f54a56-7b6d-447d-b0eb-4f59392fb575"
+  },
+  "output": {
+    "title": "Classic Snake Game",
+    "summary": "A simple arcade-style snake game with grid-based movement where players control a snake to eat food while avoiding collisions.",
+    "core_loop": [
+      "Player controls snake direction using arrow keys",
+      "Food spawns randomly on grid",
+      "Snake grows longer with each food eaten",
+      "Game speed increases every 5 foods eaten",
+      "Game ends if snake collides with walls or itself"
+    ],
+    "controls": [
+      "Arrow keys (Up/Down/Left/Right) for changing snake direction"
+    ],
+    "entities": [
+      {
+        "name": "Snake Head",
+        "role": "Player-controlled entity",
+        "behavior": "Moves continuously in current direction, changes direction based on input"
+      },
+      {
+        "name": "Snake Body",
+        "role": "Follows head movement",
+        "behavior": "Each segment follows the path of the head with delay"
+      },
+      {
+        "name": "Food",
+        "role": "Consumable item",
+        "behavior": "Spawns at random grid location when eaten"
+      }
+    ],
+    "ui": [
+      "Score display (top-right corner)",
+      "Game over screen showing final score"
+    ],
+    "assets": [
+      {
+        "name": "player",
+        "type": "image",
+        "prompt": "player character",
+        "filename": "player.png"
+      },
+      {
+        "name": "enemy",
+        "type": "image",
+        "prompt": "enemy character",
+        "filename": "enemy.png"
+      },
+      {
+        "name": "background",
+        "type": "image",
+        "prompt": "game background",
+        "filename": "background.png"
+      },
+      {
+        "name": "ui_panel",
+        "type": "image",
+        "prompt": "UI panel",
+        "filename": "ui_panel.png"
+      }
+    ],
+    "build_rules": [
+      "Canvas-based rendering for JavaScript implementation",
+      "Pygame for Python implementation",
+      "Score increases by 1 per food eaten",
+      "Speed increases by 10% every 5 foods eaten",
+      "Game ends immediately on wall or self collision"
+    ]
+  }
+}
